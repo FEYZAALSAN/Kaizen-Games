@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+body.custom-cursor-active,
+body.custom-cursor-active * {
+  cursor: none !important;
+}
+
+.custom-cursor-core {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(circle at 30% 30%, #ff77ff 0%, #566dff 45%, #7a00ff 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 0 16px rgba(122, 0, 255, 0.45),
+    0 0 28px rgba(86, 109, 255, 0.35);
+  transition:
+    transform 120ms ease,
+    width 120ms ease,
+    height 120ms ease,
+    margin 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.custom-cursor-core.is-hover {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35) inset,
+    0 0 20px rgba(208, 64, 255, 0.65),
+    0 0 38px rgba(86, 109, 255, 0.55);
+}
+
+.custom-cursor-core.is-pressed {
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+}
+
+.custom-cursor-trail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9998;
+  background: linear-gradient(135deg, rgba(235, 82, 255, 0.95), rgba(68, 101, 255, 0.9));
+  filter: blur(1px);
+  transform: translate(0, 0) scale(var(--trail-scale, 1));
+}
